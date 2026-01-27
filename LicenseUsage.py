@@ -1,0 +1,19 @@
+import pandas as pd
+import requests
+import csv
+
+API_TOKEN = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6WyJhY3RpdmF0aW9uOnJlYWQiLCJldmVudExvZzpyZWFkIiwibGljZW5zZTpyZWFkIiwibGljZW5zZVBvbGljeTpyZWFkIiwibWFpbnRlbmFuY2VQb2xpY3k6cmVhZCIsIm9yZ2FuaXphdGlvbjpyZWFkIl0sInN1YiI6ImQ5ZDE5OTU0LTAyMGUtNDdiMy04MjA3LWJiYWI4NjU3NmI5MSIsImVtYWlsIjoibGljZW5zZUBuZXd0Z2xvYmFsLmNvbSIsImp0aSI6IjAxOWFlMzA3LWZlYzYtN2YzYi1iMTE3LTRkYWU0OGQwMGQ1NCIsImlhdCI6MTc2NDc0NTU0MywidG9rZW5fdXNhZ2UiOiJwZXJzb25hbF9hY2Nlc3NfdG9rZW4iLCJ0ZW5hbnRpZCI6IjliMzE5YTNiLTcwZDYtNGJiNi1hNTNmLTdiZmEzYmFiYjQ3MyIsImF1ZCI6Imh0dHBzOi8vYXBpLmNyeXB0bGV4LmNvbSJ9.SO6UfdKWkTYH_LTiMB_gFevM09Be6SABWwTElA7h5_PYsrsgZo71PRVXz_vKM26XTJhXBrdvo7i6GazkHXPFn0f8MdMXjHO8XY1gNG5ouwNMczgxJCG3oEOvkeVgHIoBQo0nNaHQrIHnjQdX-rTg5tgHjMJUuuP4ofj1At8mECm9zx8hmPj9rKwGVGanPnPvyOicsSS_4uHnJEh021wQzZF_MGXUzWxR7UyAgQitNbwn2zpR9IfeURCrWbKk4_zamWWZEnLSybqXqeezii9Rt9IX7fuP7rQxgZMoku1fmdL1LFWr35r2Gwg1TNCQ-zQlhQlZbMG4yQnPLycsvkCVTQ"
+API_URL = "https://api.cryptlex.com/v3/licenses"
+
+headers = {
+    "Authorization": f"Bearer {API_TOKEN}",
+    "Content-Type": "application/json"
+}
+
+resp = requests.get(API_URL, headers=headers)
+resp.raise_for_status()
+licenses = resp.json()
+
+df = pd.DataFrame(licenses)
+df.to_excel("cryptlex_licenses_all.xlsx", index=False)
+print("Exported to cryptlex_licenses.xlsx")
