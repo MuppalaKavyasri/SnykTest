@@ -81,7 +81,7 @@ paramiko
 openai == 1.55.0
 blueprint == 3.4.2
 cffi == 1.16.0
-cryptography == 42.0.7
+cryptography==46.0.5
 pycparser == 2.22
 pyodbc
 vertexai
